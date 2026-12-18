@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto exprés · ¿Qué patrón lo resuelve?</title>
+<style>
+  :root{--blue:#0073B0;--lb:#32A5D1;--db:#005A8C;--pale:#EAF4FA;--amb:#F08A24;--red:#C0392B;--ok:#1E8E5A;--ink:#1F2A37;--mut:#6B7A8A;--line:#D9E6EF}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:Montserrat,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--pale);-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--blue);font-weight:700;margin-bottom:14px}
+  header span:last-child{font-weight:400}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+  h1{font-size:28px;line-height:1.15;color:var(--blue);margin:0 0 8px}
+  h2{font-size:20px;color:var(--blue);margin:0 0 10px}
+  p{line-height:1.5;margin:0 0 12px}
+  .lab{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+  .rules{margin:14px 0 18px;padding:0;list-style:none}
+  .rules li{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;line-height:1.45}
+  .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:700;padding:13px 18px}
+  button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+  .go{background:var(--blue);color:#fff;width:100%;font-size:17px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--mut)}
+  .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;width:100%;background:var(--amb)}
+  .q{font-size:19px;font-weight:700;line-height:1.4;min-height:5.6em;margin-bottom:14px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opts button:last-child{grid-column:1 / -1}
+  .opts button{font-size:16px;padding:15px 10px}
+  .opts button[disabled]{cursor:default;opacity:.55}
+  .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+  .opts button.ko{background:var(--red);border-color:var(--red);color:#fff;opacity:1}
+  .fb{margin-top:14px;padding:14px 16px;border-radius:8px;background:var(--pale);display:none}
+  .fb b{color:var(--blue)}
+  .fb .price{color:var(--red);font-weight:700}
+  .next{margin-top:12px;width:100%;background:var(--blue);color:#fff;display:none}
+  .score{font-size:54px;font-weight:700;color:var(--amb);line-height:1}
+  .copy{background:var(--ink);color:#fff;border-radius:8px;padding:12px 14px;font-weight:700;margin:12px 0;user-select:all;word-break:break-word}
+  .rev{border-top:1px solid var(--line);padding:12px 0}
+  .rev .s{font-weight:700;margin-bottom:4px}
+  .tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;color:#fff;margin-right:6px}
+  .tag.ok{background:var(--ok)} .tag.ko{background:var(--red)}
+  footer{margin-top:16px;font-size:11px;color:var(--mut);text-align:center}
+  @media (max-width:520px){h1{font-size:23px}.q{font-size:17px}.opts{grid-template-columns:1fr}.opts button:last-child{grid-column:auto}}
+</style>
+<style>.vbar{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#005A8C;color:#fff;font:600 13px/1.2 Montserrat,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:max(7px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 7px max(14px,env(safe-area-inset-left));box-shadow:0 1px 0 rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.12)}.vbar a{color:#fff;text-decoration:none;border-radius:999px;padding:8px 15px;min-height:38px;display:inline-flex;align-items:center;white-space:nowrap}.vbar .vb-back{background:#F08A24;font-weight:700;letter-spacing:.01em}.vbar .vb-home{border:1px solid rgba(255,255,255,.55)}.vbar a:hover{filter:brightness(1.1)}.vbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}@media print{.vbar{display:none}}</style></head>
+<body>
+<nav class="vbar" aria-label="Volver al sitio de la asignatura"><a class="vb-back" href="../../#expres">‹ Volver a Retos exprés</a><a class="vb-home" href="../../#home">Inicio</a></nav>
+<div class="wrap">
+  <header><span>Integración BPM · Retos exprés</span><span>Tema 4 · Patrones de diseño de integración</span></header>
+  <main id="app" class="card" aria-live="polite"></main>
+  <footer>Integración en los Procesos de Negocio (BPM) · Reto de clase · Situaciones inventadas</footer>
+</div>
+<script>
+(function(){
+  var M=["Receptor idempotente", "Identificador de correlación", "Enrutador por contenido", "Entrega garantizada", "Canal publicar-suscribir", "Divisor", "Agregador"];
+  var L=['A','B','C','D','E','F','G'];
+  var Q=[{"t": "Una clínica envía por mensajería cada cita al sistema del laboratorio. Hubo un corte de red, el envío se reintentó y un paciente aparece con dos citas a la misma hora.", "a": 0, "w": "El problema es «llega dos veces». Quien recibe apunta lo que ya ha atendido: si llega repetido, no crea otra cita y contesta lo mismo.", "p": "Hay que guardar lo que ya se ha procesado."}, {"t": "Una aseguradora recibe todos los partes de siniestro por una única entrada. Los de hogar tienen que acabar en el sistema de hogar y los de automóvil, en el de automóvil. Quien envía no sabe cuántos sistemas hay detrás.", "a": 2, "w": "El problema es «hay que decidir a dónde va según el contenido». Una pieza lee un dato del mensaje, el ramo, y lo lleva a su destino sin cambiarlo.", "p": "Una pieza más, que conoce las reglas. Y lo que no encaja en ninguna hay que apartarlo, no tirarlo."}, {"t": "Cuando un huésped deja la habitación, tienen que enterarse limpieza, facturación y el programa de puntos. El mes que viene, también el sistema de encuestas.", "a": 4, "w": "Un mismo hecho interesa a varios, hoy y mañana. Se publica una vez, «habitación liberada», y cada suscriptor recibe su copia.", "p": "Nadie ve el recorrido completo: cuesta más saber qué falló y dónde."}, {"t": "Una clienta llama a una empresa de paquetería: «envié un paquete el lunes; ¿dónde está?». El envío ha pasado por la tienda, el almacén y el transportista, y cada sistema lo tiene con un número distinto.", "a": 1, "w": "El problema es «no se sabe dónde está un caso». Un número nace con el envío y acompaña a todos sus mensajes: con él se reconstruye el recorrido.", "p": "Todas las piezas tienen que llevarlo. Si una lo pierde, el rastro se corta ahí."}, {"t": "Un proveedor manda un único fichero con las 300 facturas del mes. Cada factura tiene que validarse y contabilizarse por separado: si una falla, las demás siguen.", "a": 5, "w": "El problema es «un envío trae varios elementos». Una pieza lo separa en un mensaje por factura.", "p": "Hay que saber de qué envío salió cada trozo, y cuándo están todos."}, {"t": "El gestor de tickets de Nimbus está una hora en mantenimiento. Las incidencias que entran en esa hora no pueden perderse.", "a": 3, "w": "El destino puede no estar y nada puede perderse: el mensaje se guarda hasta que se puede entregar.", "p": "Al reintentar aparecen duplicados: trae consigo al receptor idempotente."}];
+  var T=30, app=document.getElementById('app'), i=0, pts=0, hits=0, log=[], timer=null, left=T, locked=false, CLASE=false;
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e;}
+  function clear(){while(app.firstChild) app.removeChild(app.firstChild);}
+  function nom(k){return L[k]+' · '+M[k];}
+  function intro(){
+    clear(); clearInterval(timer);
+    app.appendChild(el('div','lab','Reto exprés'));
+    app.appendChild(el('h1',null,'¿Qué patrón lo resuelve?'));
+    app.appendChild(el('p',null,'Seis situaciones. Cada una es un problema de integración: ponle nombre al problema y elige el patrón que lo resuelve.'));
+    var ul=el('ul','rules');
+    [['Treinta segundos por situación.','Si se acaba el tiempo, cuenta como fallo.'],['Siete respuestas posibles.','Los siete patrones de la sesión del 4 de diciembre, de la A a la G.'],['Acertar deprisa puntúa más.','100 puntos por acierto y hasta 50 por rapidez.']].forEach(function(r,k){
+      var li=el('li'); li.appendChild(el('span','n',String(k+1))); var d=el('div'); var b=el('b',null,r[0]+' '); d.appendChild(b); d.appendChild(document.createTextNode(r[1])); li.appendChild(d); ul.appendChild(li);});
+    app.appendChild(ul);
+    var b=el('button','go','Empezar'); b.onclick=function(){CLASE=false;i=0;pts=0;hits=0;log=[];ask();}; app.appendChild(b); b.focus();
+    var c=el('button','go','En clase, sin tiempo'); c.style.cssText='margin-top:10px;background:#fff;color:#0073B0;border:2px solid #0073B0';
+    c.onclick=function(){CLASE=true;i=0;pts=0;hits=0;log=[];ask();}; app.appendChild(c);
+    var n=el('p',null,'«En clase, sin tiempo» es para proyectarlo: se lee la situación, se contesta con la letra por el chat y después se enseña la respuesta.'); n.style.cssText='margin-top:12px;font-size:13px;color:#6B7A8A'; app.appendChild(n);
+  }
+  function ask(){
+    clear(); locked=false; left=T; var q=Q[i];
+    var top=el('div','top'); top.appendChild(el('span',null,'Situación '+(i+1)+' de '+Q.length)); var clock=el('span',null,CLASE?'sin tiempo':T+' s'); top.appendChild(clock); app.appendChild(top);
+    var bar=el('div','bar'), fill=el('i'); bar.appendChild(fill); app.appendChild(bar);
+    app.appendChild(el('div','q',q.t));
+    var opts=el('div','opts'); app.appendChild(opts);
+    var ver=null;
+    if(CLASE){ver=el('button','next','Enseñar la respuesta'); ver.style.display='block'; app.appendChild(ver); ver.onclick=function(){done(-2);};}
+    var fb=el('div','fb'); app.appendChild(fb);
+    var nx=el('button','next', i<Q.length-1?'Siguiente situación':(CLASE?'Ver el repaso':'Ver mi puntuación')); app.appendChild(nx);
+    nx.onclick=function(){i++; if(i<Q.length) ask(); else end();};
+    function done(k){
+      if(locked) return; locked=true; clearInterval(timer); if(ver) ver.style.display='none';
+      var ok=(k===q.a), gain=(ok&&!CLASE)?100+Math.round(50*left/T):0; pts+=gain; if(ok) hits++;
+      log.push({q:q,k:k,ok:ok});
+      Array.prototype.forEach.call(opts.children,function(b,j){b.disabled=true; if(j===q.a) b.className='ok'; else if(j===k) b.className='ko';});
+      var txt = k===-2 ? 'Es la '+nom(q.a)+'.' : (ok?'Correcto: '+nom(q.a)+'.'+(CLASE?'':' +'+gain+' puntos.'):(k<0?'Se acabó el tiempo. ':'No. ')+'Era la '+nom(q.a)+'.');
+      var head=el('p'); head.appendChild(el('b',null,txt)); fb.appendChild(head);
+      fb.appendChild(el('p',null,q.w));
+      var pr=el('p'); pr.appendChild(el('span','price','Su precio: ')); pr.appendChild(document.createTextNode(q.p)); pr.style.marginBottom='0'; fb.appendChild(pr);
+      fb.style.display='block'; nx.style.display='block'; nx.focus();
+    }
+    M.forEach(function(m,k){var b=el('button',null,nom(k)); b.onclick=function(){done(k);}; opts.appendChild(b);});
+    if(CLASE){fill.style.width='0%'; return;}
+    var t0=Date.now();
+    timer=setInterval(function(){
+      left=Math.max(0,T-(Date.now()-t0)/1000); fill.style.width=(100*left/T)+'%'; clock.textContent=Math.ceil(left)+' s';
+      if(left<=5) fill.style.background='#C0392B';
+      if(left<=0) done(-1);
+    },100);
+  }
+  function end(){
+    clear();
+    if(!CLASE){
+      app.appendChild(el('div','lab','Tu resultado'));
+      app.appendChild(el('div','score',hits+' / '+Q.length));
+      var msg=hits===Q.length?'Pleno. Lees el problema antes que el nombre.':hits>=5?'Muy bien. Repasa abajo la que se te ha escapado.':hits>=3?'Vas bien encaminado. Fíjate en el porqué de cada fallo.':'Repasa abajo cada situación: lo que decide es siempre el problema.';
+      app.appendChild(el('p',null,pts+' puntos. '+msg));
+      app.appendChild(el('div','lab','Pega esto en el chat'));
+      var txt='Reto exprés: '+hits+'/'+Q.length+' · '+pts+' puntos';
+      app.appendChild(el('div','copy',txt));
+      var cb=el('button',null,'Copiar puntuación'); app.appendChild(cb);
+      cb.onclick=function(){try{navigator.clipboard.writeText(txt).then(function(){cb.textContent='Copiada';},function(){cb.textContent='Selecciónala y cópiala a mano';});}catch(e){cb.textContent='Selecciónala y cópiala a mano';}};
+      var again=el('button',null,'Jugar otra vez'); again.style.marginLeft='8px'; again.onclick=intro; app.appendChild(again);
+    } else {
+      app.appendChild(el('div','lab','Repaso'));
+      var again2=el('button',null,'Volver al inicio'); again2.onclick=intro; app.appendChild(again2);
+    }
+    var h=el('h2',null,'Repaso: un patrón no se elige por su nombre, se elige por su problema'); h.style.marginTop='22px'; app.appendChild(h);
+    log.forEach(function(r,k){
+      var d=el('div','rev'); d.appendChild(el('div','s',(k+1)+'. '+r.q.t));
+      var l=el('div');
+      if(!CLASE){l.appendChild(el('span','tag '+(r.ok?'ok':'ko'), r.ok?'Acierto':'Fallo'));}
+      l.appendChild(document.createTextNode(((r.ok||CLASE)?'':'Respondiste: '+(r.k<0?'sin respuesta':nom(r.k))+'. ')+'Era la '+nom(r.q.a)+'. '+r.q.w+' '));
+      var pr=el('span','price','Su precio: '); l.appendChild(pr); l.appendChild(document.createTextNode(r.q.p)); d.appendChild(l); app.appendChild(d);
+    });
+  }
+  intro();
+})();
+</script>
+</body>
+</html>
