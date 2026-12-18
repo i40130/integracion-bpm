@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encuesta anónima · ¿Qué te cuesta más de las clases?</title><meta name="robots" content="noindex">
+<style>
+:root{--b:#0073B0;--d:#1F2A37;--l:#EAF4FA;--o:#F08A24;--g:#6B7A8A;--ln:#D9E6EF;--deep:#005A8C}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 Montserrat,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--d);background:#F3F6F9}
+.top{background:var(--b);color:#fff;padding:22px 0 20px}.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.top a{color:#fff;font-size:14px;text-decoration:none;opacity:.9}.top h1{font-size:27px;line-height:1.2;margin:10px 0 6px}.top p{margin:0;font-size:15.5px;opacity:.95}
+main{padding:22px 0 40px}.card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:20px 22px;margin:0 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.chips span{font-size:13px;font-weight:700;color:#fff;background:var(--deep);border-radius:14px;padding:4px 12px}.chips span.o{background:var(--o)}
+.card p{margin:0 0 8px}.card p:last-child{margin:0}
+fieldset{border:0;margin:0;padding:0}legend{font-size:19px;font-weight:700;color:var(--deep);padding:0;margin:0 0 12px}
+label.op{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--ln);border-radius:10px;padding:12px 14px;margin:0 0 8px;cursor:pointer;background:#fff}
+label.op:hover{border-color:var(--b)}label.op input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--b);flex:none}
+label.op:has(input:checked){border-color:var(--b);background:var(--l)}
+.sub{margin:-2px 0 10px 44px}.sub[hidden]{display:none}
+label.t{display:block;font-weight:700;color:var(--deep);margin:0 0 6px}small{color:var(--g);font-weight:400}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--ln);border-radius:8px;background:#fff;color:var(--d)}
+textarea{min-height:110px;resize:vertical}input[type=text]:focus,textarea:focus{outline:none;border-color:var(--b)}
+button{font:inherit;font-weight:700;color:#fff;background:var(--b);border:0;border-radius:10px;padding:13px 26px;cursor:pointer;font-size:17px}button:disabled{background:#9DB8C9;cursor:default}
+.err{color:#C0392B;font-weight:700;margin:10px 0 0}.err[hidden]{display:none}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok{text-align:center;padding:34px 22px}.ok h2{color:var(--deep);margin:0 0 8px;font-size:24px}.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--b);color:#fff;font-size:36px;line-height:64px;margin:0 auto 14px}
+footer{color:var(--g);font-size:13px;text-align:center;padding:0 20px 30px}
+</style></head><body>
+<div class="top"><div class="wrap"><a href="../">← Integración en los Procesos de Negocio</a>
+<h1>¿Qué te cuesta más de las clases?</h1><p>Una pregunta, para ajustar las clases a lo que necesitáis.</p></div></div>
+<main class="wrap">
+<div class="card" id="intro"><div class="chips"><span>Anónima</span><span>Un minuto</span><span class="o" id="plazo">Hasta el lunes 21 de diciembre, a las 23:59</span></div>
+<p>No pide nombre ni correo, y no se guarda quién responde. Sirve también si ves las clases en diferido.</p></div>
+
+<form id="f" class="card" novalidate>
+<fieldset><legend>¿Qué te cuesta más de las clases?</legend>
+<label class="op"><input type="radio" name="cuesta" value="Los términos técnicos"><span>Los términos técnicos</span></label>
+<label class="op"><input type="radio" name="cuesta" value="El ritmo y la cantidad de conceptos"><span>El ritmo y la cantidad de conceptos</span></label>
+<label class="op"><input type="radio" name="cuesta" value="Un tema concreto" id="optema"><span>Un tema concreto</span></label>
+<div class="sub" id="subtema" hidden><label class="t" for="tema">¿Cuál?</label><input type="text" id="tema" name="tema" maxlength="160" autocomplete="off"></div>
+<label class="op"><input type="radio" name="cuesta" value="Me lío entre el material de la plataforma y lo que vemos en clase"><span>Me lío entre el material de la plataforma y lo que vemos en clase</span></label>
+<label class="op"><input type="radio" name="cuesta" value="Nada en especial: voy siguiendo bien las clases"><span>Nada en especial: voy siguiendo bien las clases</span></label>
+</fieldset>
+<p style="margin:18px 0 0"><label class="t" for="comentario">¿Algo más que quieras decirme? <small>(opcional)</small></label>
+<textarea id="comentario" name="comentario" maxlength="800"></textarea></p>
+<div class="hp" aria-hidden="true"><label>No rellenes este campo <input type="text" name="web" id="web" tabindex="-1" autocomplete="off"></label></div>
+<p style="margin:16px 0 0"><button type="submit" id="enviar">Enviar</button></p>
+<p class="err" id="err" hidden></p>
+</form>
+
+<div class="card ok" id="gracias" hidden><div class="tick">✓</div><h2>Gracias: respuesta enviada</h2>
+<p>El 8 de enero, al empezar la clase, os cuento qué he leído y qué voy a ajustar.</p></div>
+<div class="card ok" id="cerrada" hidden><h2>La encuesta está cerrada</h2><p>Se cerró el lunes 21 de diciembre, a las 23:59. Si quieres decirme algo, escríbeme por el foro de la asignatura.</p></div>
+</main>
+<footer>Integración en los Procesos de Negocio · Máster en BPM · UNIR · Edición de otoño de 2026</footer>
+<script>
+(function(){
+var DESTINO="https://hook.eu1.make.com/klj9r7txabjcu51a979nh61ixatpndx7";
+var CIERRE=new Date("2026-12-21T23:59:59+01:00"), HECHO="encuesta-clases-1812";
+var $=function(i){return document.getElementById(i)}, f=$("f");
+function ver(id){["f","gracias","cerrada"].forEach(function(x){$(x).hidden=(x!==id)});$("intro").hidden=(id==="cerrada")}
+var ya=false;try{ya=!!localStorage.getItem(HECHO)}catch(e){}
+if(new Date()>CIERRE){ver("cerrada");return}
+if(ya){ver("gracias");return}
+f.addEventListener("change",function(e){if(!e.target||e.target.name!=="cuesta")return;var t=$("optema").checked;$("subtema").hidden=!t;if(t)$("tema").focus()});
+f.addEventListener("submit",function(e){
+  e.preventDefault();var err=$("err");err.hidden=true;
+  var sel=f.querySelector('input[name=cuesta]:checked');
+  if(!sel){err.textContent="Elige una opción antes de enviar.";err.hidden=false;return}
+  if($("web").value){ver("gracias");return}                       /* campo trampa: lo rellenan los robots, no las personas */
+  var datos=new URLSearchParams();datos.append("cuesta",sel.value);
+  datos.append("tema",sel.id==="optema"?$("tema").value.trim():"");datos.append("comentario",$("comentario").value.trim());
+  var b=$("enviar");b.disabled=true;b.textContent="Enviando…";
+  fetch(DESTINO,{method:"POST",mode:"no-cors",body:datos}).then(function(){
+    try{localStorage.setItem(HECHO,"1")}catch(x){} ver("gracias");window.scrollTo(0,0);
+  }).catch(function(){b.disabled=false;b.textContent="Enviar";err.textContent="No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.";err.hidden=false});
+});
+})();
+</script></body></html>
